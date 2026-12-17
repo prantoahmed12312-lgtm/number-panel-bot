@@ -3,7 +3,7 @@ import sqlite3
 import logging
 from contextlib import closing
 
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMarkup
 from telegram.ext import (
     Application, CommandHandler, CallbackQueryHandler,
     ContextTypes
@@ -90,15 +90,21 @@ def is_admin(user_id: int) -> bool:
     return ADMIN_ID != 0 and user_id == ADMIN_ID
 
 
-def main_keyboard():
-    return InlineKeyboardMarkup([
-        [InlineKeyboardButton("🌍 Browse Services", callback_data="catalog_services")],
-        [
-            InlineKeyboardButton("💰 My Wallet", callback_data="wallet"),
-            InlineKeyboardButton("📜 History", callback_data="history"),
-        ],
-        [InlineKeyboardButton("💸 Withdraw", callback_data="withdraw_help")],
-        [InlineKeyboardButton("🛟 Support", url=f"https://t.me/{SUPPORT_USERNAME}")],
+def main_keyboard(is_admin=False):
+    keyboard = [
+        ["📲 𝐆𝐞𝐭 𝐍𝐮𝐦𝐛𝐞𝐫", "🌐 𝗧𝗿𝗮𝗳𝗳𝗶𝗰"],
+        ["🎁 𝑹𝒆𝒇𝒆𝒓", "👤 𝓜𝔂 𝓟𝓻𝓸𝓯𝓲𝓵𝓮"],
+        ["🔐 𝙏𝙬𝙤 𝙁𝘼 𝙊𝙣𝙡𝙞𝙣𝙚", "💸 𝘞𝘪𝘵𝘩𝘥𝘳𝘢𝘸"],
+        ["🎧 𝚂𝚞𝚙𝚙𝚘𝚛𝚝"],
+    ]
+
+    if is_admin:
+        keyboard[3].append("⚙️ 𝔄𝔡𝔪𝔦𝔫 𝔓𝔞𝔫𝔢𝔩")
+
+    return ReplyKeyboardMarkup(
+        keyboard,
+        resize_keyboard=True
+    )
     ])
 
 
