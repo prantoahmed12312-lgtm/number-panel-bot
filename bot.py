@@ -58,10 +58,10 @@ API_KEY = os.environ.get("API_KEY", "MIAHSMS_93DD67448A88DFE96304F382")
 BASE_URL = "https://miahsms.com/bot"           # Your panel domain (without trailing slash)
 
 # ==================== EDIT HERE: ADMINS / GROUP ID / ALL TELEGRAM LINKS ====================
-ADMINS = [8279217501]                           # Admin Telegram user IDs
+ADMINS = [8839041227]                         # Admin Telegram user IDs
 OTP_GROUP_ID = -1002999077816                   # OTP group chat ID
 
-SUPPORT_LINK = "https://t.me/Miah_Host"         # Support link
+SUPPORT_LINK = "https://t.me/Pranto9793"      # Support link
 DEVELOPER_LINK = "https://t.me/raselmiah819"    # Developer link
 CHANNEL_LINK = "https://t.me/MiahSMS"           # Channel link
 OTP_GROUP_LINK = "https://t.me/MiahSMS_OTP"     # OTP receive group link
