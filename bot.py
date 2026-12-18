@@ -92,7 +92,7 @@ MENU_PROMPT_MESSAGE = """━━━━━━━━━━━━━━━━━━�
 🔹 *Select the option you need from the buttons below* 🔹
 ━━━━━━━━━━━━━━━━━━━━━━"""
 
-WELCOME_MESSAGE_BN = """✨👑 *মিয়াএসএমএস-এ স্বাগতম* 👑✨
+WELCOME_MESSAGE_BN = """✨👑 *প্রান্তএসএমএস-এ স্বাগতম* 👑✨
 ━━━━━━━━━━━━━━━━━━━━━━
 🌐 *বাংলাদেশের #১ প্রিমিয়াম এসএমএস ও ওটিপি প্রোভাইডার*
 ⚡ *পাওয়ার্ড বাই মিয়াহোস্ট*
@@ -128,7 +128,7 @@ TEXTS = {
         "btn_leaderboard": "🏆 LEADERBOARD",
         "btn_support": "💬 SUPPORT",
         "btn_traffic": "🚦 TRAFFIC",
-        "btn_admin_panel": "⚙️ ADMIN PANEL ⚙️",
+        "btn_admin_panel": "☠️ ADMIN PANEL ☠️",
         "banned": "🚫 YOU ARE BANNED 🚫",
         "support_text": "💬 SUPPORT 🎧\n\nCLICK THE BUTTON BELOW TO CONTACT SUPPORT 📩",
         "btn_support_inline": "💬 SUPPORT",
