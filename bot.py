@@ -60,6 +60,7 @@ BASE_URL = "https://miahsms.com/bot"           # Your panel domain (without trai
 # ==================== EDIT HERE: ADMINS / GROUP ID / ALL TELEGRAM LINKS ====================
 ADMINS = [8839041227]                         # Admin Telegram user IDs
 OTP_GROUP_ID = -1002999077816                   # OTP group chat ID
+SUPPORT_LINK = "https://t.me/Pranto9793"      # Support link
 
 # ===========================================================================================
 # All data is now saved in a single SQLite database file — only the activity log stays in a separate JSON file
