@@ -61,12 +61,6 @@ BASE_URL = "https://miahsms.com/bot"           # Your panel domain (without trai
 ADMINS = [8839041227]                         # Admin Telegram user IDs
 OTP_GROUP_ID = -1002999077816                   # OTP group chat ID
 
-SUPPORT_LINK = "https://t.me/Pranto9793"      # Support link
-DEVELOPER_LINK = "https://t.me/raselmiah819"    # Developer link
-CHANNEL_LINK = "https://t.me/MiahSMS"           # Channel link
-OTP_GROUP_LINK = "https://t.me/MiahSMS_OTP"     # OTP receive group link
-RANGE_GROUP_LINK = "https://t.me/Miah_SMS"      # Range group link
-PANEL_BOT_LINK = "https://t.me/MiahSMS_bot"     # Bot link used on the "PANEL" button
 # ===========================================================================================
 # All data is now saved in a single SQLite database file — only the activity log stays in a separate JSON file
 DATABASE_FILE = "miahsms_database.db"      # Real SQLite database file
@@ -81,10 +75,10 @@ ACTIVITY_LOGS_FILE = "activity_logs.json"
 SITE_SETTINGS_FILE = "site_settings"   # admin-editable settings (e.g. otp_rate), stored in the same DB
 
 # ==================== WELCOME MESSAGE CONFIGURATION ====================
-WELCOME_MESSAGE = """✨👑 *WELCOME TO MIAHSMS* 👑✨
+WELCOME_MESSAGE = """✨👑 *WELCOME TO Pranto online official * 👑✨
 ━━━━━━━━━━━━━━━━━━━━━━
 🌐 *Bangladesh's #1 Premium SMS & OTP Provider*
-⚡ *Powered by MiahHost*
+⚡ *Powered by Pranto online official said *
 ━━━━━━━━━━━━━━━━━━━━━━
 🚀 Instant Virtual Numbers
 🔐 100% Secure & Reliable Service
