@@ -131,7 +131,7 @@ TEXTS = {
         "btn_admin_panel": "☠️ ADMIN PANEL ☠️",
         "banned": "🚫 YOU ARE BANNED 🚫",
         "support_text": "💬 SUPPORT 🎧\n\nCLICK THE BUTTON BELOW TO CONTACT SUPPORT 📩",
-        "btn_support_inline": "💬 SUPPORT"
+        "btn_support_inline": "💬 SUPPORT",
         "search_otp_prompt": "🔍 **ENTER THE NUMBER TO SEARCH OTP:**",
         "balance_title": "💰 <b>YOUR CURRENT BALANCE</b>",
         "balance_total": "TOTAL",
