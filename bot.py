@@ -53,7 +53,7 @@ InlineKeyboardButton = _compat_button(InlineKeyboardButton)
 
 # ==================== CONFIG SECTION ====================
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "9075886894:AAGdsLKpm9wIBThYRAe8NGsl-zs-9SobXqM")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "9075886894:AAEvcz7k5Xh9isA5EIvnDHKo5VZPauXK3J8")
 API_KEY = os.environ.get("API_KEY", "MIAHSMS_93DD67448A88DFE96304F382")
 BASE_URL = "https://miahsms.com/bot"           # Your panel domain (without trailing slash)
 
