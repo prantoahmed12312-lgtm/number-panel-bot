@@ -1283,6 +1283,7 @@ def admin_main_keyboard():
     keyboard = [
         [KeyboardButton("👥 USER MANAGEMENT", style="success"), KeyboardButton("💳 PAYMENT SETUP", style="success")],
         [KeyboardButton("⚙️ SYSTEM CONFIGURATION", style="success")],
+        [KeyboardButton("📡 MANAGE API PANELS", style="primary")],
         [KeyboardButton("🔙 BACK TO MAIN", style="danger")]
     ]
     return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
