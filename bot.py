@@ -64,7 +64,7 @@ SUPPORT_LINK = "https://t.me/Pranto9793"      # Support link
 
 # ===========================================================================================
 # All data is now saved in a single SQLite database file — only the activity log stays in a separate JSON file
-DATABASE_FILE = "miahsms_database.db"      # Real SQLite database file
+DATABASE_FILE = "Pranto online official_database.db"      # Real SQLite database file
 USER_DATA_FILE = "users"
 PAID_SMS_FILE = "paid_sms"
 STATS_FILE = "user_stats"
@@ -131,9 +131,7 @@ TEXTS = {
         "btn_admin_panel": "☠️ ADMIN PANEL ☠️",
         "banned": "🚫 YOU ARE BANNED 🚫",
         "support_text": "💬 SUPPORT 🎧\n\nCLICK THE BUTTON BELOW TO CONTACT SUPPORT 📩",
-        "btn_support_inline": "💬 SUPPORT",
-        "btn_developer": "👨‍💻 DEVELOPER BY",
-        "btn_active_range": "📡 ACTIVE RANGE",
+        "btn_support_inline": "💬 SUPPORT"
         "search_otp_prompt": "🔍 **ENTER THE NUMBER TO SEARCH OTP:**",
         "balance_title": "💰 <b>YOUR CURRENT BALANCE</b>",
         "balance_total": "TOTAL",
@@ -167,7 +165,7 @@ TEXTS = {
         "btn_leaderboard": "🏆 লিডারবোর্ড",
         "btn_support": "💬 সাপোর্ট",
         "btn_traffic": "🚦 ট্রাফিক",
-        "btn_admin_panel": "⚙️ অ্যাডমিন প্যানেল ⚙️",
+        "btn_admin_panel": "☠️ অ্যাডমিন প্যানেল ☠️",
         "banned": "🚫 আপনাকে ব্যান করা হয়েছে 🚫",
         "support_text": "💬 সাপোর্ট 🎧\n\nসাপোর্টের সাথে যোগাযোগ করতে নিচের বাটনে ক্লিক করুন 📩",
         "btn_support_inline": "💬 সাপোর্ট",
@@ -612,8 +610,8 @@ def _safe_number_keyboard(*args, **kwargs):
 
 # ==================== REFERRAL / WITHDRAW CONFIGURATION ====================
 # (referral reward is now set from Admin -> SYSTEM CONFIGURATION -> REFER CONTROL)
-DEFAULT_MIN_WITHDRAW = 50   # fallback used only if site_settings has never been saved
-BDT_TO_USD_RATE = 125       # used only to show the admin a USD estimate for BINANCE withdraws
+DEFAULT_MIN_WITHDRAW = 30   # fallback used only if site_settings has never been saved
+BDT_TO_USD_RATE = 120       # used only to show the admin a USD estimate for BINANCE withdraws
 MAX_WITHDRAW = 10000
 
 # ==================== PAYMENT METHOD ENABLE / DISABLE ====================
@@ -623,8 +621,6 @@ MAX_WITHDRAW = 10000
 DEFAULT_PAYMENT_FLAGS = {
     "pm_bkash": True,
     "pm_nagad": True,
-    "pm_rocket": True,
-    "pm_binance": True,
 }
 
 PAYMENT_METHOD_LABELS = {
@@ -635,8 +631,6 @@ PAYMENT_METHOD_LABELS = {
 PAYMENT_METHOD_NAMES = {
     "pm_bkash": "BKASH",
     "pm_nagad": "NAGAD",
-    "pm_rocket": "ROCKET",
-    "pm_binance": "BINANCE",
 }
 
 def get_payment_flags():
@@ -1827,7 +1821,7 @@ async def traffic_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         foot = (
             "━━━━━━━━━━━━━━━━━━━━\n"
-            "🕒 <i>Last 1 Hour</i>"
+            "🕒 <i>Last 30 Hour</i>"
         )
         blocks = []
         for idx, (name, rngs) in enumerate(ordered):
