@@ -4336,6 +4336,13 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if text == "⚙️ SYSTEM CONFIGURATION" and context.user_data.get("admin_mode") == "main" and is_admin(uid):
         context.user_data["system_config_mode"] = "main"
         await update.message.reply_text("⚙️ System Configuration:", reply_markup=system_config_keyboard())
+        return 
+    # MANAGE API PANELS
+    if text == "📡 MANAGE API PANELS" and context.user_data.get("admin_mode") == "main" and is_admin(uid):
+        context.user_data["api_panel_mode"] = "main"
+        await update.message.reply_text(
+            "📡 API PANEL MANAGER\n\nAPI Panel Management is ready for setup."
+        )
         return
 
     if text == "💳 PAYMENT SETUP" and context.user_data.get("admin_mode") == "main" and is_admin(uid):
