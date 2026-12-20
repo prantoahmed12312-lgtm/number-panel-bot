@@ -4453,6 +4453,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         if text == "➕ ADD API PANEL":
             context.user_data["api_panel_mode"] = "add"
+            context.user_data["api_panel_add_step"] = "name"
             await update.message.reply_text("➕ Enter API Panel Name:")
             return
 
