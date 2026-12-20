@@ -4448,6 +4448,68 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             reply_markup=api_panel_keyboard()
         )
         return
+    # API PANEL MENU ACTIONS
+    if context.user_data.get("api_panel_mode") == "main" and is_admin(uid):
+
+        if text == "➕ ADD API PANEL":
+            context.user_data["api_panel_mode"] = "add"
+            await update.message.reply_text("➕ Enter API Panel Name:")
+            return
+
+        if text == "📋 ALL API PANELS":
+            panels = get_api_panels()
+
+            if not panels:
+                await update.message.reply_text(
+                    "📋 No API Panels Added Yet.",
+                    reply_markup=api_panel_keyboard()
+                )
+                return
+
+            msg = "📋 ALL API PANELS\n\n"
+
+            for p in panels:
+                status = "🟢 ON" if p["enabled"] else "🔴 OFF"
+                msg += (
+                    f"Name: {p['name']}\n"
+                    f"ID: {p['provider_id']}\n"
+                    f"Status: {status}\n\n"
+                )
+
+            await update.message.reply_text(
+                msg,
+                reply_markup=api_panel_keyboard()
+            )
+            return
+
+        if text == "✏️ EDIT API PANEL":
+            await update.message.reply_text(
+                "✏️ EDIT API PANEL\n\nComing Next.",
+                reply_markup=api_panel_keyboard()
+            )
+            return
+
+        if text == "🔄 ENABLE / DISABLE PANEL":
+            await update.message.reply_text(
+                "🔄 ENABLE / DISABLE PANEL\n\nComing Next.",
+                reply_markup=api_panel_keyboard()
+            )
+            return
+
+        if text == "🗑 DELETE API PANEL":
+            await update.message.reply_text(
+                "🗑 DELETE API PANEL\n\nComing Next.",
+                reply_markup=api_panel_keyboard()
+            )
+            return
+
+        if text == "🔙 BACK TO ADMIN":
+            context.user_data["api_panel_mode"] = None
+            await update.message.reply_text(
+                "👑 Admin Menu:",
+                reply_markup=admin_main_keyboard()
+            )
+            return
 
     if text == "💳 PAYMENT SETUP" and context.user_data.get("admin_mode") == "main" and is_admin(uid):
         await show_payment_management_menu(update, context)
