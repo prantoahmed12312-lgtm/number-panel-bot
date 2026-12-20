@@ -4444,7 +4444,8 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if text == "📡 MANAGE API PANELS" and context.user_data.get("admin_mode") == "main" and is_admin(uid):
         context.user_data["api_panel_mode"] = "main"
         await update.message.reply_text(
-            "📡 API PANEL MANAGER\n\nAPI Panel Management is ready for setup."
+            "📡 API PANEL MANAGER\n\nSelect an option:",
+            reply_markup=api_panel_keyboard()
         )
         return
 
