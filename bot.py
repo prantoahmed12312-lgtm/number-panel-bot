@@ -831,6 +831,99 @@ def _get_db_connection():
         except OSError:
             pass
     return _DB_CONN
+# ==================== MULTI API PANEL DATABASE ====================
+
+def init_api_panels_db():
+    conn = _get_db_connection()
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS api_panels (
+            provider_id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            provider_type TEXT NOT NULL,
+            base_url TEXT NOT NULL,
+            api_key TEXT NOT NULL,
+            enabled INTEGER DEFAULT 1,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    conn.commit()
+
+
+def get_api_panels():
+    init_api_panels_db()
+    conn = _get_db_connection()
+
+    rows = conn.execute("""
+        SELECT provider_id, name, provider_type,
+               base_url, api_key, enabled
+        FROM api_panels
+        ORDER BY created_at ASC
+    """).fetchall()
+
+    return [
+        {
+            "provider_id": row[0],
+            "name": row[1],
+            "provider_type": row[2],
+            "base_url": row[3],
+            "api_key": row[4],
+            "enabled": bool(row[5])
+        }
+        for row in rows
+    ]
+
+
+def add_api_panel(provider_id, name, provider_type, base_url, api_key):
+    init_api_panels_db()
+    conn = _get_db_connection()
+
+    conn.execute("""
+        INSERT INTO api_panels
+        (provider_id, name, provider_type, base_url, api_key, enabled)
+        VALUES (?, ?, ?, ?, ?, 1)
+    """, (
+        str(provider_id),
+        str(name),
+        str(provider_type),
+        str(base_url).rstrip("/"),
+        str(api_key)
+    ))
+    conn.commit()
+
+
+def set_api_panel_status(provider_id, enabled):
+    init_api_panels_db()
+    conn = _get_db_connection()
+
+    conn.execute("""
+        UPDATE api_panels
+        SET enabled = ?
+        WHERE provider_id = ?
+    """, (1 if enabled else 0, str(provider_id)))
+
+    conn.commit()
+
+
+def delete_api_panel(provider_id):
+    init_api_panels_db()
+    conn = _get_db_connection()
+
+    conn.execute(
+        "DELETE FROM api_panels WHERE provider_id = ?",
+        (str(provider_id),)
+    )
+    conn.commit()
+
+
+def get_api_panel(provider_id):
+    for panel in get_api_panels():
+        if panel["provider_id"] == str(provider_id):
+            return panel
+
+    return None
+
+# ==================== END MULTI API PANEL DATABASE ====================
 
 def load_data(section=USER_DATA_FILE):
     # activity log is no longer stored anywhere
