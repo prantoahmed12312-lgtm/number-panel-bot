@@ -1380,6 +1380,16 @@ def admin_main_keyboard():
         [KeyboardButton("🔙 BACK TO MAIN", style="danger")]
     ]
     return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+def api_panel_keyboard():
+    keyboard = [
+        [KeyboardButton("➕ ADD API PANEL", style="success")],
+        [KeyboardButton("📋 ALL API PANELS", style="primary")],
+        [KeyboardButton("✏️ EDIT API PANEL", style="primary")],
+        [KeyboardButton("🔄 ENABLE / DISABLE PANEL", style="primary")],
+        [KeyboardButton("🗑 DELETE API PANEL", style="danger")],
+        [KeyboardButton("🔙 BACK TO ADMIN", style="danger")]
+    ]
+    return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
 
 def user_management_keyboard():
     keyboard = [
