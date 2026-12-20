@@ -4468,6 +4468,61 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             context.user_data["api_panel_add_type"] = None
             context.user_data["api_panel_add_url"] = None
             return
+    # ================= API PANEL ADD MODE =================
+
+    if is_admin(uid) and context.user_data.get("api_panel_mode") == "add":
+        step = context.user_data.get("api_panel_add_step")
+
+        if step == "name":
+            context.user_data["api_panel_add_name"] = text
+            context.user_data["api_panel_add_step"] = "type"
+            await update.message.reply_text(
+                "🔹 Enter Provider Type:\n\nExample: voltx"
+            )
+            return
+
+        elif step == "type":
+            context.user_data["api_panel_add_type"] = text.lower()
+            context.user_data["api_panel_add_step"] = "url"
+            await update.message.reply_text("🔗 Enter API Base URL:")
+            return
+
+        elif step == "url":
+            context.user_data["api_panel_add_url"] = text.rstrip("/")
+            context.user_data["api_panel_add_step"] = "key"
+            await update.message.reply_text("🔑 Enter API Key:")
+            return
+
+        elif step == "key":
+            name = context.user_data.get("api_panel_add_name")
+            provider_type = context.user_data.get("api_panel_add_type")
+            base_url = context.user_data.get("api_panel_add_url")
+
+            try:
+                provider_id = str(int(datetime.now().timestamp() * 1000))
+                add_api_panel(
+                    provider_id,
+                    name,
+                    provider_type,
+                    base_url,
+                    text
+                )
+                await update.message.reply_text(
+                    "✅ API Panel Saved Successfully!",
+                    reply_markup=api_panel_keyboard()
+                )
+            except Exception:
+                await update.message.reply_text(
+                    "❌ Failed to save API Panel.",
+                    reply_markup=api_panel_keyboard()
+                )
+
+            context.user_data["api_panel_mode"] = "main"
+            context.user_data["api_panel_add_step"] = None
+            context.user_data["api_panel_add_name"] = None
+            context.user_data["api_panel_add_type"] = None
+            context.user_data["api_panel_add_url"] = None
+            return
     # Admin panel
     if is_menu_btn(text, "btn_admin_panel") and is_admin(uid):
         context.user_data["admin_mode"] = "main"
